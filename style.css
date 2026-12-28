@@ -1,223 +1,302 @@
 
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-
-function getKey(email) {
-    return "portfolio_" + email.toLowerCase();
+* {
+    box-sizing: border-box;
 }
 
-function saveData() {
-    localStorage.setItem(
-        getKey(currentUser.email),
-        JSON.stringify(currentUser)
-    );
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5fa;
+    color: #25283b;
 }
 
-/* LOGIN */
+header {
+    background: #25283b;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-$("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+header h2 {
+    margin: 0;
+    font-size: 21px;
+}
 
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-    const key = getKey(email);
+header span {
+    font-size: 13px;
+    color: #d6d7e5;
+}
 
-    let saved = localStorage.getItem(key);
+#loginPage {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
 
-    if (saved) {
-        currentUser = JSON.parse(saved);
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000c;
+}
 
-        if (currentUser.password !== password) {
-            $("loginMessage").textContent = "Incorrect password!";
-            currentUser = null;
-            return;
-        }
-    } else {
-        currentUser = {
-            name: $("loginName").value,
-            email: email,
-            password: password,
+.login-box h1 {
+    margin-bottom: 8px;
+    color: #25283b;
+}
 
-            profile: {
-                fullName: "Khyati Shrivastava",
-                about: "I am a CSE student interested in technology and creative projects.",
-                education: "B.Tech CSE Student",
-                skills: "AI, Python, Web Development",
-                location: "Indore, India"
-            },
+.login-box p {
+    font-size: 14px;
+    color: #777;
+}
 
-            friends: []
-        };
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: white;
+}
 
-        saveData();
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #7775c9;
+}
+
+button {
+    background: #7775c9;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #625fb0;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.small-text {
+    font-size: 11px !important;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#dashboard {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.welcome {
+    background: #e6e5f6;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.welcome p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+.logout {
+    background: #25283b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 40px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+.stats .card h3 {
+    margin-top: 0;
+    color: #625fb0;
+}
+
+.stats .card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.section {
+    margin: 40px 0;
+}
+
+.section h2 {
+    border-bottom: 2px solid #d8d7ed;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.form-card button {
+    margin-top: 15px;
+}
+
+.profile-preview {
+    text-align: center;
+    padding: 35px 25px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e6e5f6;
+    color: #625fb0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.profile-preview h2 {
+    border: none;
+    padding: 0;
+}
+
+.profile-preview p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+}
+
+.friends-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+}
+
+.friends-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.friend-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+.friend-card h3 {
+    margin-top: 0;
+    color: #625fb0;
+}
+
+.friend-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.friend-card button {
+    background: #eeeef8;
+    color: #625fb0;
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+#emptyMessage {
+    color: #777;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
     }
 
-    $("loginPage").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
+    header h2 {
+        font-size: 17px;
+    }
 
-    $("welcomeName").textContent =
-        currentUser.profile.fullName.split(" ")[0];
+    header span {
+        font-size: 11px;
+    }
 
-    $("topText").textContent = "My Dashboard";
+    .stats {
+        grid-template-columns: 1fr;
+    }
 
-    loadProfile();
-    showFriends();
-});
+    .profile-layout,
+    .friends-layout {
+        grid-template-columns: 1fr;
+    }
 
-/* PROFILE */
+    .friends-list {
+        grid-template-columns: 1fr;
+    }
 
-function loadProfile() {
-    const p = currentUser.profile;
+    .welcome {
+        align-items: flex-start;
+        gap: 15px;
+    }
 
-    $("fullName").value = p.fullName;
-    $("aboutMe").value = p.about;
-    $("education").value = p.education;
-    $("skills").value = p.skills;
-    $("location").value = p.location;
+    .welcome h1 {
+        font-size: 23px;
+    }
 
-    updateProfile();
 }
-
-$("profileForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    currentUser.profile = {
-        fullName: $("fullName").value,
-        about: $("aboutMe").value,
-        education: $("education").value,
-        skills: $("skills").value,
-        location: $("location").value
-    };
-
-    saveData();
-    updateProfile();
-
-    $("profileMessage").textContent = "Profile saved successfully!";
-});
-
-function updateProfile() {
-    const p = currentUser.profile;
-
-    $("displayName").textContent = p.fullName;
-    $("displayEducation").textContent = p.education;
-    $("displayAbout").textContent = p.about;
-    $("displaySkills").textContent = p.skills;
-    $("displayLocation").textContent = p.location;
-
-    $("avatar").textContent = p.fullName.charAt(0).toUpperCase();
-
-    $("welcomeName").textContent = p.fullName.split(" ")[0];
-
-    $("myInterest").textContent = p.skills;
-}
-
-/* ADD FRIEND */
-
-$("friendForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const friend = {
-        id: Date.now(),
-        name: $("friendName").value,
-        relation: $("friendRelation").value,
-        role: $("friendRole").value,
-        about: $("friendAbout").value,
-        interest: $("friendInterest").value
-    };
-
-    currentUser.friends.push(friend);
-
-    saveData();
-    showFriends();
-
-    $("friendForm").reset();
-});
-
-/* DISPLAY FRIENDS */
-
-function showFriends() {
-    const list = $("friendsList");
-
-    list.innerHTML = "";
-
-    const friends = currentUser.friends || [];
-
-    $("friendCount").textContent =
-        friends.length + " Friends";
-
-    $("emptyMessage").style.display =
-        friends.length === 0 ? "block" : "none";
-
-    friends.forEach(friend => {
-
-        const card = document.createElement("div");
-
-        card.className = "friend-card";
-
-        card.innerHTML = `
-            <h3>${escapeHTML(friend.name)}</h3>
-            <p>${escapeHTML(friend.relation)}</p>
-            <p>${escapeHTML(friend.role)}</p>
-            <p>${escapeHTML(friend.about)}</p>
-            <p>${escapeHTML(friend.interest)}</p>
-            <button data-id="${friend.id}">Remove Friend</button>
-        `;
-
-        list.appendChild(card);
-
-        card.querySelector("button").addEventListener("click", function() {
-            currentUser.friends =
-                currentUser.friends.filter(
-                    f => f.id !== friend.id
-                );
-
-            saveData();
-            showFriends();
-        });
-    });
-}
-
-/* SEARCH FRIENDS */
-
-$("friendSearch").addEventListener("input", function() {
-
-    const query = this.value.toLowerCase();
-
-    document.querySelectorAll(".friend-card").forEach(card => {
-
-        card.style.display =
-            card.textContent.toLowerCase().includes(query)
-                ? "block"
-                : "none";
-    });
-});
-
-/* HTML SAFETY */
-
-function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
-}
-
-/* LOGOUT */
-
-$("logoutBtn").addEventListener("click", function() {
-
-    currentUser = null;
-
-    $("dashboard").classList.add("hidden");
-    $("loginPage").classList.remove("hidden");
-
-    $("loginPassword").value = "";
-    $("loginMessage").textContent = "";
-
-    $("topText").textContent = "My personal website";
-});
